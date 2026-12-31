@@ -1,4 +1,4 @@
-# anom@2026: boot log
+# atif@anom : 2026 wrapped
 My 2026 as a boot log, plus Wrap: enter your GitHub and DEV usernames, get your year as stories and download a card.
 
 Deploy on Vercel and set `GEMINI_API_KEY` for AI-written lines in Wrap.
