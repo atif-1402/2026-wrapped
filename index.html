@@ -1,0 +1,341 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>atif@anom: 2026</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+    }
+
+    body {
+      background: #17104a;
+      color: #fff3e2;
+      font: 18px/1.55 "Bricolage Grotesque", sans-serif;
+      overflow-x: hidden;
+    }
+
+    a {
+      color: inherit;
+    }
+
+    canvas {
+      position: fixed;
+      top: 0;
+      right: 0;
+      width: 55vw;
+      height: 100vh;
+      height: 100lvh;
+    }
+
+    #prog {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 4px;
+      background: #ff6a45;
+      z-index: 3;
+    }
+
+    .ch {
+      min-height: 110vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 0 6vw;
+      width: 48vw;
+      position: relative;
+    }
+
+    h2 {
+      font-size: clamp(3rem, 7.5vw, 7.5rem);
+      line-height: .9;
+      font-stretch: 75%;
+      letter-spacing: -.03em;
+      margin-bottom: 1.5rem;
+    }
+
+    .ch > * {
+      opacity: 0;
+      transform: translateY(50px);
+      transition: .8s cubic-bezier(.2, .8, .2, 1);
+    }
+
+    .ch.on > * {
+      opacity: 1;
+      transform: none;
+    }
+
+    .ch p {
+      max-width: 30ch;
+      transition-delay: .15s;
+    }
+
+    .tick {
+      position: relative;
+      overflow: hidden;
+      white-space: nowrap;
+      background: #ff6a45;
+      color: #17104a;
+      font-weight: 700;
+      padding: .8rem 0;
+      transform: rotate(-2deg) scale(1.03);
+    }
+
+    .tick div {
+      display: inline-block;
+      animation: run 90s linear infinite;
+    }
+
+    @keyframes run {
+      to {
+        transform: translateX(-50%);
+      }
+    }
+
+    #list {
+      position: relative;
+      background: #fff3e2;
+      color: #17104a;
+      padding: 8rem 6vw;
+    }
+
+    .row {
+      display: flex;
+      justify-content: space-between;
+      gap: 1rem;
+      align-items: baseline;
+      text-decoration: none;
+      border-bottom: 2px solid;
+      padding: 1rem 0;
+      transition: padding .35s, background .35s;
+    }
+
+    .row b {
+      font-size: clamp(2rem, 7vw, 6rem);
+      line-height: 1;
+      font-stretch: 75%;
+      transition: font-stretch .35s;
+      overflow-wrap: anywhere;
+    }
+
+    .row small {
+      font-size: 1rem;
+      max-width: 30ch;
+      text-align: right;
+    }
+
+    .row:hover,
+    .row:focus-visible {
+      background: #ff6a45;
+      padding: 1rem 2rem;
+    }
+
+    .row:hover b {
+      font-stretch: 100%;
+    }
+
+    .go {
+      display: inline-block;
+      background: #ffd45c;
+      color: #17104a;
+      padding: 1rem 2rem;
+      border-radius: 99px;
+      font-weight: 800;
+      text-decoration: none;
+      align-self: start;
+      margin-top: 2rem;
+    }
+
+    @media (max-width: 760px) {
+      canvas {
+        width: 100vw;
+        height: 55vh;
+      }
+
+      .ch {
+        width: 100%;
+        justify-content: end;
+        padding-bottom: 12vh;
+        text-shadow: 0 0 12px #17104a;
+      }
+
+      .row {
+        flex-direction: column;
+      }
+
+      .row small {
+        text-align: left;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      * {
+        animation: none !important;
+        transition: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="c" aria-hidden="true"></canvas>
+  <div id="prog"></div>
+
+  <main id="top"></main>
+
+  <div class="tick">
+    <div id="tick"></div>
+  </div>
+
+  <section id="list">
+    <h2>Everything I booted</h2>
+  </section>
+
+  <main id="bottom"></main>
+
+  <script src="data.js"></script>
+  <script src="ai.js"></script>
+  <script src="story.js"></script>
+  <script src="snow.js"></script>
+  <script src="swarm.js"></script>
+  <script>
+    const U = [
+      ["2026-09-24", "termai-post.service", 1, "Published Termai, a simple AI agent in Bash.", "https://dev.to/atif1402/termai-create-a-simple-ai-agent-in-bash-51oc", ""],
+      ["2026-10-08", "parse-post.service", 1, "Wrote up why I built parse.", "https://dev.to/atif1402/i-created-parse-to-solve-the-problem-of-messy-cli-outputs-5g7k", ""],
+      ["2026-10-20", "keeper-post.service", 1, "Entered keeper in the Hacktoberfest open-source AI challenge.", "https://dev.to/atif1402/which-copy-do-i-keep-sloth-powered-folder-tidying-with-a-local-gemma-57c9", ""],
+      ["2026-01-11", "dotfiles.service", 1, "Put my dotfiles on GitHub.", "dotfiles", ""],
+      ["2026-01-12", "portfolio.service", 1, "Started my terminal-style site.", "atif-1402.github.io", ""],
+      ["2026-02-20", "omarchy95-theme.service", 1, "A retro Windows 95 style theme for Omarchy.", "omarchy-omarchy95-theme", ""],
+      ["2026-03-24", "anomshell.service", 1, "My own Quickshell config for Omarchy.", "anomshell", ""],
+      ["2026-04-13", "devhow.service", 1, "Started devhow.", "devhow", ""],
+      ["2026-05-12", "golden-brown-theme.service", 1, "A warm sepia theme.", "omarchy-golden-brown-theme", ""],
+      ["2026-06-15", "quickshell-m3.service", 1, "Started quickshell-m3.", "quickshell-m3", ""],
+      ["2026-07-11", "learning-stack.service", 1, "Began keeping my learning notes in public.", "learning-stack", ""],
+      ["2026-08-21", "ai-panel.service", 1, "An AI chat sidebar as a native Omarchy plugin.", "ai-panel", ""],
+      ["2026-08-31", "evofox-keyboard.service", 0, "Ran the wrong script on a keyboard. It stopped sending input.", "", ""],
+      ["2026-10-03", "pocai.service", 1, "Started a minimal terminal AI agent.", "pocai", ""],
+      ["2026-10-06", "parse.service", 1, "Made messy command output readable. One Go binary.", "parse", ""],
+      ["2026-10-13", "hextrix.service", 1, "A terminal program in C and ncurses, with tagged releases.", "OpenRootdev/hextrix", ""],
+      ["2026-10-20", "keeper.service", 1, "A local model picks which copy of a file to keep.", "keeper", ""],
+      ["2026-12-22", "interactup.service", 1, "Built a hackathon entry as team anom.", "interactup-omega", ""]
+    ].sort((a, b) => a[0].localeCompare(b[0]));
+
+    const $ = (id) => document.getElementById(id);
+
+    const el = (t, p, text, c) => {
+      const e = document.createElement(t);
+      if (text != null) e.textContent = text;
+      if (c) e.className = c;
+      p.append(e);
+      return e;
+    };
+
+    const names = "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split(" ");
+
+    const byDay = {};
+    COMMITS.forEach((c) => {
+      const k = c[0].slice(0, 10);
+      byDay[k] = (byDay[k] || 0) + 1;
+    });
+
+    const days = Array.from({ length: 365 }, (_, i) => {
+      const key = new Date(Date.UTC(2026, 0, 1 + i)).toISOString().slice(0, 10);
+      return byDay[key] || 0;
+    });
+
+    const per = names.map((_, i) => COMMITS.filter((c) => +c[0].slice(5, 7) === i + 1).length);
+    const hours = [...Array(24)].map((_, h) => COMMITS.filter((c) => +c[0].slice(11, 13) === h).length);
+    const loud = per.indexOf(Math.max(...per));
+    const peak = hours.indexOf(Math.max(...hours));
+
+    const swarm = Swarm($("c"), innerWidth < 760 ? 1100 : 2200);
+
+    const seen = new IntersectionObserver((es) => {
+      es.forEach((e) => {
+        if (e.isIntersecting) {
+          e.target.classList.add("on");
+          swarm.to(e.target.shape, e.target.color);
+        }
+      });
+    }, { threshold: 0.5 });
+
+    [
+      ["open", Shape.text("2026"), "#ff6a45", ""],
+      ["days", Shape.spiral(days), "#ffd45c", days.filter(Boolean).length + " days with commits."],
+      ["months", Shape.bars(per), "#bda9ff", names[loud] + " was the loudest: " + per[loud] + " commits."],
+      ["night", Shape.clock(hours), "#7fe0c3", "My busiest hour: " + peak + ":00."],
+      ["broke", Shape.burst(), "#ff6f7d", ""],
+      ["showed", Shape.text("SWAG"), "#8fe08f", ""],
+      ["end", Shape.text("2027"), "#ffd45c", ""]
+    ].forEach(([k, shape, color, fact]) => {
+      const s = el("section", $(k === "end" ? "bottom" : "top"), null, "ch");
+      s.shape = shape;
+      s.color = color;
+
+      el("h2", s, STORY[k][0]);
+      el("p", s, STORY[k][1]);
+
+      if (fact) {
+        const factEl = el("p", s, fact);
+        factEl.style.color = color;
+      }
+
+      if (k === "end") {
+        const a = el("a", s, "Wrap your 2026", "go");
+        a.href = "wrap.html";
+      }
+
+      seen.observe(s);
+    });
+
+    document.fonts.ready.then(() => swarm.to(Shape.text("2026")));
+
+    if (SNOW) {
+      const s = el("section", $("bottom"), null, "ch");
+      $("bottom").prepend(s);
+      s.shape = Shape.text(SNOW.streak + " days");
+      s.color = "#8fd8ff";
+
+      el("h2", s, "Asked Snowflake");
+      el("p", s, "My longest streak was " + SNOW.streak + " days. " + SNOW.weekday + " was my biggest commit day, " + SNOW.repo + " kept me coming back, and " + SNOW.late + "% of commits happened between 10 PM and 4 AM.");
+
+      seen.observe(s);
+    }
+
+    U.forEach(([d, unit, ok, what, repo]) => {
+      const a = el(repo ? "a" : "div", $("list"), null, "row");
+
+      if (repo) {
+        a.href = repo.startsWith("http")
+          ? repo
+          : "https://github.com/" + (repo.includes("/") ? repo : "atif-1402/" + repo);
+      }
+
+      el("b", a, unit.replace(".service", "").replace(/-post$/, ""));
+
+      const s = el("small", a, names[+d.slice(5, 7) - 1] + " " + +d.slice(8) + ". " + what);
+      const n = repo.split("/").pop();
+
+      if (AI[n]) {
+        el("em", s, " Gemini: " + AI[n]);
+      }
+    });
+
+    $("tick").textContent = (
+      COMMITS
+        .filter((_, i) => i % 9 === 0)
+        .map((c) => c[2])
+        .join("  /  ") + "  /  "
+    ).repeat(2);
+
+    addEventListener("scroll", () => {
+      $("prog").style.width = (scrollY / (document.body.scrollHeight - innerHeight)) * 100 + "%";
+    });
+  </script>
+</body>
+</html>

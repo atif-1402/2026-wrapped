@@ -1,0 +1,165 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Your 2026, wrapped</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>*{box-sizing:border-box;margin:0}[hidden]{display:none!important}body{background:#0c0c10;color:#f3f1ea;font:16px/1.6 Inter,system-ui,sans-serif}
+h1,h2,h3,.d{font-family:"Bricolage Grotesque",Inter,sans-serif;font-weight:800;letter-spacing:-.035em;line-height:.98}
+a{color:inherit}button,input{font:inherit;color:inherit}button{cursor:pointer}:focus-visible{outline:2px solid #c9f566;outline-offset:2px}
+.btn{display:inline-block;border:0;border-radius:99px;padding:.7rem 1.4rem;background:#c9f566;color:#0c0c10;font-weight:600;text-decoration:none}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+body{min-height:100dvh;display:grid;place-items:center}
+form{width:min(24rem,88vw);display:grid;gap:12px}form h1{font-size:4.5rem;margin-bottom:1rem}
+input{width:100%;background:#15151b;border:1px solid #2b2b35;border-radius:16px;padding:15px 18px}
+#story{--bg:#c9f566;width:min(100vw,27rem);height:min(100dvh,48rem);background:var(--bg);color:#0c0c10;border-radius:28px;padding:16px 28px 24px;display:flex;flex-direction:column;position:relative;overflow:hidden;isolation:isolate;transition:background .5s;user-select:none}
+#story::after{content:"";position:absolute;z-index:-1;width:380px;height:380px;right:-170px;bottom:-120px;border:60px solid #0c0c10;border-radius:50%;opacity:.09;animation:spin 14s linear infinite}
+#story.alt::after{border-radius:30%;left:-190px;bottom:auto;top:-130px}@keyframes spin{to{transform:rotate(360deg)}}
+#bars{display:flex;gap:4px}#bars i{flex:1;height:4px;border-radius:4px;background:#0c0c1033;overflow:hidden}#bars b{display:block;height:100%;width:0;background:#0c0c10}
+#mute{align-self:end;background:#0c0c10;color:#fff;border:0;border-radius:99px;padding:3px 12px;font-size:12px;margin-top:10px;position:relative;z-index:3}
+#slide{flex:1;display:flex;flex-direction:column;justify-content:center;gap:14px}
+#slide>*{animation:up .7s cubic-bezier(.2,.9,.2,1) both}#slide>:nth-child(2){animation-delay:.12s}#slide>:nth-child(3){animation-delay:.35s}
+@keyframes up{from{opacity:0;transform:translateY(40px) rotate(2deg)}}
+.k{font-weight:600;font-size:1.1rem}.big{font-size:clamp(4rem,23vw,7rem);overflow-wrap:anywhere}.line{font-size:1.4rem;line-height:1.35;font-weight:600}
+.tap{position:absolute;top:60px;bottom:140px;width:38%;background:none;border:0}
+#acts{display:grid;grid-template-columns:1fr 1fr;gap:8px;position:relative;z-index:3}#acts .btn{background:#0c0c10;color:#fff}#save{grid-column:1/-1}
+#story::after{display:none}#story{box-shadow:0 30px 120px -30px var(--bg)}
+#slide{justify-content:flex-end;gap:8px;min-height:0;padding-bottom:12px}#slide svg{flex:1;min-height:0;width:100%;margin-bottom:8px}
+.big{line-height:.85}.line{font-size:1.2rem}
+#form{position:relative}#form::before{content:"";position:fixed;inset:0;z-index:-1;opacity:.16;background:repeating-radial-gradient(circle at 100% 0,transparent 0 22px,#c9f566 23px 24px)}
+body{background:#17104a}#form::before{display:none}#bg{position:fixed;inset:0;width:100%;height:100%;z-index:-1}
+#dots{position:absolute;left:0;top:70px;width:100%;height:48%;z-index:-1}#slide>*{text-wrap:balance}
+#story{animation:pop .6s cubic-bezier(.2,1.4,.4,1)}@keyframes pop{from{transform:scale(.85) rotate(-3deg);opacity:0}}
+#acts select{grid-column:1/-1;background:#fff3e2;color:#17104a;border:0;border-radius:99px;padding:.6rem 1rem}
+#nav{display:flex;justify-content:space-between;align-items:center;position:relative;z-index:3;margin-bottom:10px;font-weight:600;font-size:14px}
+#nav button{background:none;border:2px solid #17104a;color:#17104a;border-radius:99px;padding:5px 18px;font-weight:600;transition:.2s}
+#nav button:hover:enabled{background:#17104a;color:#fff3e2}#nav button:disabled{opacity:.3;cursor:default}
+#pick{grid-column:1/-1;border:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+#pick label{position:relative;display:grid;justify-items:center;gap:4px;padding:8px;border-radius:16px;font-size:13px;font-weight:600;cursor:pointer;transition:.25s}
+#pick input{position:absolute;opacity:0}#pick i{width:44px;height:55px;border-radius:6px;box-shadow:0 4px 12px #0005;transition:.25s}
+#pick label:hover i{transform:translateY(-4px) rotate(-5deg)}
+#pick label:has(:checked){background:#17104a;color:#fff3e2}#pick label:has(:checked) i{transform:scale(1.1) rotate(4deg)}#pick label:has(:focus-visible){outline:2px solid #17104a}
+.Poster{background:linear-gradient(#c9f566 40%,#0c0c10 40% 45%,#b8a6ff 45% 70%,#ff9ecb 70%)}
+.Receipt{background:repeating-linear-gradient(#fff3e2 0 8px,#17104a 8px 10px)}
+.Galaxy{background:radial-gradient(#ffd45c 15%,transparent 18%) 0 0/11px 11px,#17104a;border:1px solid #fff3e2}
+</style></head><body>
+<canvas id="bg"></canvas><form id="form"><h1>your<br>2026,<br>wrapped.</h1>
+<input id="gh" placeholder="GitHub username" required autocapitalize="off"><input id="dv" placeholder="DEV username (optional)" autocapitalize="off">
+<input id="about" placeholder="Anything that defined your year? (optional)" maxlength="200">
+<button class="btn">Play my year</button><p id="msg" role="status"></p><a href="index.html">← anom’s year</a></form>
+<main id="story" hidden><div id="bars"></div><button id="mute">Sound on</button><canvas id="dots" aria-hidden="true"></canvas><div id="slide" aria-live="polite"></div>
+<button class="tap" id="prev" style="left:0" aria-label="Previous"></button><button class="tap" id="next" style="right:0" aria-label="Next"></button>
+<div id="nav"><button id="back">‹ Back</button><span id="count"></span><button id="fwd">Next ›</button></div><div id="acts" hidden><fieldset id="pick" aria-label="Card design"><label><input type="radio" name="style" value="Poster" checked><i class="Poster"></i>Poster</label><label><input type="radio" name="style" value="Receipt"><i class="Receipt"></i>Receipt</label><label><input type="radio" name="style" value="Galaxy"><i class="Galaxy"></i>Galaxy</label></fieldset><button class="btn" id="save">Download my card</button><button class="btn" id="share">Copy link</button><button class="btn" id="again">New wrap</button></div></main>
+<audio id="song" src="song.mp3" loop preload="auto"></audio>
+<script src="swarm.js"></script><script>
+const $=id=>document.getElementById(id);
+const get=async u=>{const r=await fetch(u);if(!r.ok)throw new Error(r.status===404?"User not found.":r.status===403||r.status===429?"GitHub rate limit hit. Try again later.":"Request failed ("+r.status+").");return r.json()};
+const mode=list=>Object.entries(list.reduce((o,k)=>(k&&(o[k]=(o[k]||0)+1),o),{})).sort((a,b)=>b[1]-a[1])[0]?.[0];
+async function collect(gh,dv){
+  const u=encodeURIComponent(gh);
+  const [user,repos,found]=await Promise.all([
+    get("https://api.github.com/users/"+u),
+    get("https://api.github.com/users/"+u+"/repos?per_page=100&sort=pushed"),
+    get("https://api.github.com/search/commits?q=author:"+u+"+author-date:2026-01-01..2026-12-31&sort=author-date&per_page=100")]);
+  const own=repos.filter(r=>!r.fork),commits=found.items||[];
+  // GitHub gives 100 per page and at most 1,000; keep what we have if the limit hits
+  for(let page=2;page<=Math.min(10,Math.ceil(found.total_count/100));page++){
+    try{commits.push(...(await get("https://api.github.com/search/commits?q=author:"+u+"+author-date:2026-01-01..2026-12-31&sort=author-date&per_page=100&page="+page)).items)}catch{break}
+  }
+  let posts=[];
+  if(dv)try{posts=(await get("https://dev.to/api/articles?per_page=100&username="+encodeURIComponent(dv))).filter(p=>p.published_at.startsWith("2026"))}catch{}
+  const best=[...own].sort((a,b)=>b.stargazers_count-a.stargazers_count)[0];
+  const hour=mode(commits.map(c=>c.commit.author.date.slice(11,13)));
+  return {name:user.name||user.login,login:user.login,commits:found.total_count,sample:commits.length,
+    born:own.filter(r=>r.created_at.startsWith("2026")).length,
+    hours:[...Array(24).keys()].map(n=>commits.filter(c=>+c.commit.author.date.slice(11,13)===n).length),
+    lang:mode(own.filter(r=>r.pushed_at.startsWith("2026")).map(r=>r.language)),
+    repo:mode(commits.map(c=>c.repository.name)),hour,
+    best:best&&{name:best.name,stars:best.stargazers_count},
+    posts:posts.length,hit:[...posts].sort((a,b)=>b.public_reactions_count-a.public_reactions_count)[0]?.title,
+    messages:commits.slice(0,30).map(c=>c.commit.message.split("\n")[0].slice(0,80))};
+}
+function build(d){
+  const s=[["intro","This was",d.name+"’s year","Tap to begin."]];
+  s.push(["commits","You committed",d.commits,"times in public this year.","#c8f169"]);
+  if(d.born)s.push(["born","You started",d.born,"new repositories.","#b9a7ff"]);
+  if(d.repo)s.push(["repo",d.sample<d.commits?"Lately you lived in":"You lived in",d.repo,d.sample<d.commits?"Based on your latest "+d.sample+" commits.":"Based on all "+d.sample+" commits.","#8fd3ff"]);
+  if(d.lang)s.push(["lang","Your main language",d.lang,"It showed up in the most projects.","#ff9ec4"]);
+  if(d.hour)s.push(["hour","Your favourite hour",d.hour+":00",d.sample<d.commits?"Based on your latest "+d.sample+" commits.":"Across your whole year.","#b9a7ff"]);
+  if(d.best?.stars)s.push(["best","People liked",d.best.name,d.best.stars+" stars so far.","#c8f169"]);
+  if(d.posts)s.push(["posts","You also wrote",d.posts,"DEV posts. Top one: "+d.hit,"#8fd3ff"]);
+  const h=+d.hour;
+  const who=d.posts>=3?["The Narrator","You ship it, then you write it down."]:d.born>=10?["The Starter","New repo, new idea, again and again."]:d.hour&&(h>=22||h<5)?["The Night Owl","Your best work happens after dark."]:d.commits>=300?["The Machine","You just kept committing."]:["The Builder","Steady work, one commit at a time."];
+  s.push(["persona","Your developer persona",who[0],who[1],"#ff9ec4"]);
+  s.push(["end","2026, wrapped",d.commits,"commits. See you in 2027.","#c8f169"]);
+  return s;
+}
+
+const polar=(r,a)=>(200+r*Math.cos(a)).toFixed(1)+" "+(200+r*Math.sin(a)).toFixed(1);
+const svg=h=>'<svg viewBox="0 0 400 400" aria-hidden="true" fill="currentColor" stroke="currentColor">'+h+'</svg>';
+const many=(n,f)=>Array.from({length:n},(_,i)=>f(i)).join("");
+function art(k){
+  const h=data.hours,max=Math.max(1,...h);
+  if(k==="hour")return svg(many(24,n=>{const a=n/24*6.283-1.571;return `<path d="M${polar(60,a)}L${polar(65+h[n]/max*125,a)}" stroke-width="12" stroke-linecap="round"/>`}));
+  if(k==="commits"||k==="end")return svg(many(11,r=>`<path fill="var(--bg)" stroke-width="2.5" d="M0 ${90+r*28}${many(24,i=>`L${i*400/23} ${90+r*28-h[(i+r*3)%24]/max*85*Math.sin(Math.PI*i/23)}`)}L400 ${90+r*28}"/>`));
+  if(k==="born"||k==="posts")return svg(many(240,i=>{const [x,y]=polar(12*Math.sqrt(i),i*2.39996).split(" ");return `<circle stroke="none" cx="${x}" cy="${y}" r="${i<(k==="born"?data.born:data.posts)?11:3}"/>`}));
+  return svg(many(18,i=>`<path fill="none" stroke-width="1.6" d="M${many(91,j=>{const a=j/90*6.283;return (j?"L":"")+polar(28+i*9+10*Math.sin(a*(3+k.length%4)+i*.3),a)})}Z"/>`));
+}
+const colors=["#c9f566","#b8a6ff","#ff8a5c","#8fd8ff","#ff9ecb","#ffe066"].filter(c=>c!=="#ff8a5c"),song=$("song");
+let slides=[],data,i=0,t=0;
+function show(n){
+  i=Math.max(0,Math.min(n,slides.length-1));t=0;
+  const [,k,big,line]=slides[i],box=$("slide"),end=i===slides.length-1;
+  $("story").style.setProperty("--bg",colors[i%colors.length]);$("story").classList.toggle("alt",i%2===1);
+  box.innerHTML="";const id=slides[i][0];
+  dots.to(id==="hour"||id==="commits"?Shape.clock(data.hours):id==="born"||id==="posts"?Shape.spiral(Array.from({length:365},(_,n)=>n<data[id]*7?2:0)):id==="persona"?Shape.burst():Shape.text(id==="lang"?String(data.lang):id==="best"?"★":"2026"),"#17104a");
+  [["k",k],["big d",big],["line",line]].forEach(([c,v])=>{const e=document.createElement("div");e.className=c;e.textContent=v;if(c==="big d"&&String(v).length>6)e.style.fontSize="3rem";box.append(e)});
+  $("acts").hidden=!end;$("back").disabled=!i;$("fwd").disabled=end;$("count").textContent=(i+1)+" / "+slides.length;
+  [...$("bars").children].forEach((b,j)=>b.firstChild.style.width=j<i||end&&j===i?"100%":"0");
+}
+setInterval(()=>{if($("story").hidden||document.hidden||i>=slides.length-1)return;t+=50;$("bars").children[i].firstChild.style.width=t/60+"%";if(t>=6000)show(i+1)},50);
+$("fwd").onclick=$("next").onclick=()=>show(i+1);$("back").onclick=$("prev").onclick=()=>show(i-1);
+onkeydown=e=>{if($("story").hidden||e.target.type==="radio")return;if(e.key==="ArrowRight")show(i+1);if(e.key==="ArrowLeft")show(i-1)};
+let quiet=false;
+$("mute").onclick=()=>{quiet=song.muted=!song.muted;if(!song.muted)song.play().catch(()=>{});$("mute").textContent=song.muted?"Sound off":"Sound on"};
+$("again").onclick=()=>{song.pause();$("story").hidden=true;$("form").hidden=false;$("msg").textContent=""};
+$("form").onsubmit=async e=>{
+  e.preventDefault();const go=e.submitter,msg=$("msg");go.disabled=true;msg.textContent="Reading your year…";
+  song.muted=true;song.play().catch(()=>{});
+  try{
+    data=await collect($("gh").value.trim(),$("dv").value.trim());slides=build(data);msg.textContent="Writing your story…";
+    try{const r=await fetch("/api/story",{method:"POST",body:JSON.stringify({stats:data,about:$("about").value,ids:slides.map(s=>s[0])})});
+      const lines=await r.json();if(r.ok)slides.forEach(s=>{if(typeof lines[s[0]]==="string")s[3]=lines[s[0]]})}catch{}
+    $("bars").textContent="";slides.forEach(()=>{const b=document.createElement("i");b.append(document.createElement("b"));$("bars").append(b)});
+    $("form").hidden=true;$("story").hidden=false;show(0);song.currentTime=0;song.muted=quiet;song.play().catch(()=>{});
+  }catch(err){song.pause();msg.textContent=err.message}
+  go.disabled=false;
+};
+const dots=Swarm($("dots"),800),sky=Swarm($("bg"),500);
+document.fonts.ready.then(()=>sky.to(Shape.text("2026"),"#4b3db0"));
+async function card(){
+  const kind=document.querySelector("[name=style]:checked").value;if(kind!=="Poster")return other(kind);
+  await document.fonts.load('800 100px "Bricolage Grotesque"');
+  const c=document.createElement("canvas");c.width=1080;c.height=1350;const x=c.getContext("2d");
+  const box=(a,b,w,h,f)=>{x.fillStyle=f;x.beginPath();x.roundRect(a,b,w,h,36);x.fill()};
+  const text=(v,a,b,s,f,w=900)=>{x.fillStyle=f;x.font="800 "+s+'px "Bricolage Grotesque",sans-serif';x.fillText(v,a,b,w)};
+  const persona=slides.find(s=>s[0]==="persona")[2];
+  box(0,0,1080,1350,"#0c0c10");box(40,40,1000,520,"#c9f566");
+  text(data.name+" · 2026",90,130,44,"#0c0c10");text("I was",90,300,60,"#0c0c10");text(persona,90,440,150,"#0c0c10");
+  [[data.commits,"commits","#b8a6ff"],[data.born,"new repos","#8fd8ff"],[data.lang||"-","top language","#ff9ecb"],[data.posts,"DEV posts","#ffe066"]]
+    .forEach(([v,l,f],n)=>{const a=40+(n%2)*510,b=580+Math.floor(n/2)*250;box(a,b,490,230,f);text(v,a+40,b+130,104,"#0c0c10",410);text(l,a+40,b+190,38,"#0c0c10")});
+  const max=Math.max(1,...data.hours);data.hours.forEach((v,n)=>{const h=8+v/max*140;box(50+n*41,1260-h,30,h,"#c9f566")});
+  text("my commits, hour by hour",50,1310,30,"#9a98a3");
+  const a=document.createElement("a");a.href=c.toDataURL();a.download="wrap-2026.png";a.click();
+}
+function other(kind){
+  const c=document.createElement("canvas");c.width=1080;c.height=1350;const x=c.getContext("2d"),paper=kind==="Receipt",ink=paper?"#17104a":"#fff3e2";
+  x.fillStyle=paper?"#fff3e2":"#17104a";x.fillRect(0,0,1080,1350);x.fillStyle=ink;x.textAlign="center";
+  const say=(v,y,s)=>{x.font="800 "+s+'px "Bricolage Grotesque",sans-serif';x.fillText(v,540,y,920)};
+  const who=slides.find(s=>s[0]==="persona")[2];say(data.name+"’s 2026",110,56);
+  if(paper){[["Commits",data.commits],["New repos",data.born],["Top language",data.lang||"-"],["Top repo",data.repo||"-"],["DEV posts",data.posts]].forEach(([l,v],n)=>{const y=280+n*150;x.textAlign="left";x.font='800 40px "Bricolage Grotesque",sans-serif';x.fillText(l,90,y);x.textAlign="right";x.fillText(v,990,y,560);x.fillRect(90,y+40,900,3)});x.textAlign="center";say(who,1130,90);for(let a=90;a<990;a+=14)x.fillRect(a,1200,3+(a*7)%9,80)}
+  else{const n=Math.min(1500,data.commits);for(let i=0;i<n;i++){const r=12*Math.sqrt(i+1),a=i*2.39996;x.fillStyle=["#ff6a45","#ffd45c","#bda9ff","#7fe0c3"][i%4];x.beginPath();x.arc(540+r*Math.cos(a),650+r*Math.sin(a),6,0,6.3);x.fill()}x.fillStyle=ink;say(who,1200,100);say(data.commits+" commits",1280,48)}
+  const a=document.createElement("a");a.href=c.toDataURL();a.download="wrap-2026.png";a.click();
+}
+$("save").onclick=card;
+$("share").onclick=async()=>{const url=location.origin+location.pathname+"?"+new URLSearchParams({gh:data.login,dev:$("dv").value.trim()});
+  try{await navigator.clipboard.writeText(url);$("share").textContent="Copied"}catch{$("share").textContent="Copy failed"}};
+song.onerror=()=>$("mute").hidden=true;
+const q=new URLSearchParams(location.search);$("gh").value=q.get("gh")||"";$("dv").value=q.get("dev")||"";
+</script></body></html>
